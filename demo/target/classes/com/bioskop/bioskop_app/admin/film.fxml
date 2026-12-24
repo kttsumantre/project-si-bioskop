@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<HBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.bioskop.bioskop_app.controller.FilmController" styleClass="page" spacing="18">
+    <VBox spacing="12" HBox.hgrow="ALWAYS" minWidth="0">
+        <Label text="Manajemen film" styleClass="page-title"/>
+        <TextField fx:id="tfSearch" promptText="Cari judul, genre, atau status"/>
+        <TableView fx:id="table" VBox.vgrow="ALWAYS"/>
+    </VBox>
+    <ScrollPane fitToWidth="true" minWidth="300" prefWidth="320">
+        <VBox styleClass="card" spacing="7">
+            <Label fx:id="lblForm" styleClass="section-title"/>
+            <Label text="Judul" styleClass="muted"/><TextField fx:id="tfTitle"/>
+            <Label text="Genre" styleClass="muted"/><ComboBox fx:id="cbGenre" maxWidth="Infinity"/>
+            <Label text="Durasi (menit)" styleClass="muted"/><TextField fx:id="tfDuration"/>
+            <Label text="Harga tiket (Rp)" styleClass="muted"/><TextField fx:id="tfPrice" promptText="45000"/>
+            <Label text="Rating usia" styleClass="muted"/><ComboBox fx:id="cbRating" maxWidth="Infinity"/>
+            <Label text="Status" styleClass="muted"/><ComboBox fx:id="cbStatus" maxWidth="Infinity"/>
+            <Label text="Sinopsis" styleClass="muted"/><TextArea fx:id="taSinopsis" prefRowCount="4" wrapText="true"/>
+            <Button fx:id="btnSimpan" styleClass="btn-primary" maxWidth="Infinity" onAction="#handleSimpan"/>
+            <Button text="Kosongkan Form" styleClass="btn-secondary" maxWidth="Infinity" onAction="#handleBaru"/>
+            <Button fx:id="btnHapus" text="Hapus Film" styleClass="btn-danger" maxWidth="Infinity" onAction="#handleHapus"/>
+        </VBox>
+    </ScrollPane>
+</HBox>

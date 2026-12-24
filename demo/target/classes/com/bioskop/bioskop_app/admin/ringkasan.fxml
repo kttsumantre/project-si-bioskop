@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.bioskop.bioskop_app.controller.RingkasanController" styleClass="page" spacing="18">
+    <Label text="Ringkasan" styleClass="page-title"/>
+    <HBox spacing="16">
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" prefWidth="200"><Label text="Total film" styleClass="muted"/><Label fx:id="lblFilm" text="-" styleClass="kpi"/></VBox>
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" prefWidth="200"><Label text="Tiket terjual" styleClass="muted"/><Label fx:id="lblTiket" text="-" styleClass="kpi"/></VBox>
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" prefWidth="260"><Label text="Total pendapatan" styleClass="muted"/><Label fx:id="lblPendapatan" text="-" styleClass="kpi"/></VBox>
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" prefWidth="200"><Label text="Film aktif" styleClass="muted"/><Label fx:id="lblAktif" text="-" styleClass="kpi"/></VBox>
+    </HBox>
+    <Label text="Transaksi terbaru" styleClass="section-title"/>
+    <TableView fx:id="table" VBox.vgrow="ALWAYS"/>
+</VBox>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<HBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.bioskop.bioskop_app.controller.JadwalController" styleClass="page" spacing="18">
+    <VBox spacing="12" HBox.hgrow="ALWAYS" minWidth="0">
+        <Label text="Jadwal tayang" styleClass="page-title"/>
+        <TextField fx:id="tfSearch" promptText="Cari film, studio, atau tanggal"/>
+        <TableView fx:id="table" VBox.vgrow="ALWAYS"/>
+    </VBox>
+    <ScrollPane fitToWidth="true" minWidth="300" prefWidth="320">
+        <VBox styleClass="card" spacing="8">
+            <Label fx:id="lblForm" styleClass="section-title"/>
+            <Label text="Film (yang sedang tayang)" styleClass="muted"/><ComboBox fx:id="cbFilm" maxWidth="Infinity"/>
+            <Label text="Studio" styleClass="muted"/><ComboBox fx:id="cbStudio" maxWidth="Infinity"/>
+            <Label text="Tanggal" styleClass="muted"/><DatePicker fx:id="dpTanggal" editable="false" maxWidth="Infinity"/>
+            <Label text="Jam (HH:mm)" styleClass="muted"/><TextField fx:id="tfJam" promptText="19:30"/>
+            <Button fx:id="btnSimpan" styleClass="btn-primary" maxWidth="Infinity" onAction="#handleSimpan"/>
+            <Button text="Kosongkan Form" styleClass="btn-secondary" maxWidth="Infinity" onAction="#handleBaru"/>
+            <Button fx:id="btnHapus" text="Hapus Jadwal" styleClass="btn-danger" maxWidth="Infinity" onAction="#handleHapus"/>
+        </VBox>
+    </ScrollPane>
+</HBox>

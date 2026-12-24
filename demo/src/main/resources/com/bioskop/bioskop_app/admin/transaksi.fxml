@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.bioskop.bioskop_app.controller.TransaksiController" styleClass="page" spacing="14">
+    <Label text="Data transaksi" styleClass="page-title"/>
+    <HBox spacing="10">
+        <TextField fx:id="tfSearch" promptText="Cari kode, pelanggan, film, metode, atau status" HBox.hgrow="ALWAYS"/>
+        <Button fx:id="btnLunas" text="Tandai Lunas" styleClass="btn-primary" onAction="#handleLunas"/>
+        <Button fx:id="btnBatal" text="Batalkan Pesanan" styleClass="btn-danger" onAction="#handleBatal"/>
+    </HBox>
+    <TableView fx:id="table" VBox.vgrow="ALWAYS"/>
+</VBox>

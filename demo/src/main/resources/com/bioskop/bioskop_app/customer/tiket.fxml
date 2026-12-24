@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.bioskop.bioskop_app.controller.TiketController" fitToWidth="true">
+    <VBox styleClass="page" spacing="18" alignment="TOP_CENTER">
+        <VBox fx:id="header" alignment="CENTER_LEFT"/>
+        <VBox styleClass="ticket" maxWidth="460">
+            <VBox fx:id="ticketHead" styleClass="ticket-head" spacing="4"/>
+            <VBox fx:id="ticketBody" styleClass="ticket-body" spacing="10"/>
+            <Line startX="0" endX="420" styleClass="perforation"/>
+            <VBox fx:id="ticketStub" styleClass="ticket-body" spacing="4" alignment="CENTER"/>
+        </VBox>
+        <HBox spacing="12" alignment="CENTER">
+            <Button text="Simpan Struk (.txt)" styleClass="btn-secondary" onAction="#handleSimpan"/>
+            <Button text="Kembali ke Beranda" styleClass="btn-primary" onAction="#handleBeranda"/>
+        </HBox>
+    </VBox>
+</ScrollPane>

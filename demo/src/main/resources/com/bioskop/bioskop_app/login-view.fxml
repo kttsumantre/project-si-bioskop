@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<HBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.bioskop.bioskop_app.controller.LoginController" styleClass="app">
+    <VBox styleClass="brand" alignment="CENTER_LEFT" spacing="20" HBox.hgrow="ALWAYS">
+        <ImageView fitWidth="96" fitHeight="96" preserveRatio="true"><Image url="@images/logo.png"/></ImageView>
+        <Label text="Bioskop XXI Pro" styleClass="brand-title" wrapText="true"/>
+        <Label text="Pilih film, pilih kursi, dan simpan tiket Anda dalam hitungan menit." styleClass="brand-sub" wrapText="true" maxWidth="420"/>
+    </VBox>
+    <ScrollPane fitToWidth="true" fitToHeight="true" minWidth="440" prefWidth="480">
+        <VBox alignment="CENTER" spacing="22" styleClass="auth-pane">
+            <HBox styleClass="segment" alignment="CENTER">
+                <ToggleButton fx:id="btnMasuk" text="Masuk" onAction="#showLogin" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                <ToggleButton fx:id="btnDaftar" text="Daftar" onAction="#showRegister" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+            </HBox>
+            <VBox fx:id="boxLogin" spacing="10">
+                <Label text="Selamat datang kembali" styleClass="page-title"/>
+                <Label text="Username" styleClass="muted"/>
+                <TextField fx:id="tfUsername" onAction="#handleSubmit"/>
+                <Label text="Password" styleClass="muted"/>
+                <PasswordField fx:id="pfPassword" onAction="#handleSubmit"/>
+                <Button text="Masuk" styleClass="btn-primary" maxWidth="Infinity" onAction="#handleSubmit"/>
+            </VBox>
+            <VBox fx:id="boxRegister" spacing="8">
+                <Label text="Buat akun baru" styleClass="page-title"/>
+                <Label text="Nama lengkap" styleClass="muted"/>
+                <TextField fx:id="tfRegNama"/>
+                <Label text="Username" styleClass="muted"/>
+                <TextField fx:id="tfRegUsername"/>
+                <Label text="Password (minimal 6 karakter)" styleClass="muted"/>
+                <PasswordField fx:id="pfRegPassword"/>
+                <Label text="Ulangi password" styleClass="muted"/>
+                <PasswordField fx:id="pfRegUlang" onAction="#handleSubmit"/>
+                <Button text="Daftar" styleClass="btn-primary" maxWidth="Infinity" onAction="#handleSubmit"/>
+            </VBox>
+        </VBox>
+    </ScrollPane>
+</HBox>

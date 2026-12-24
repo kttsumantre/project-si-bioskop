@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.bioskop.bioskop_app.controller.KursiController" fitToWidth="true">
+    <VBox styleClass="page" spacing="18">
+        <VBox fx:id="header" spacing="12">
+            <Button text="Kembali ke katalog" styleClass="btn-ghost" onAction="#handleKembali"/>
+        </VBox>
+        <HBox fx:id="filmInfo" styleClass="card" spacing="18"/>
+        <FlowPane fx:id="dateChips" hgap="8" vgap="8"/>
+        <FlowPane fx:id="timeChips" hgap="8" vgap="8"/>
+        <HBox spacing="18">
+            <VBox styleClass="card" spacing="18" alignment="CENTER" HBox.hgrow="ALWAYS" minWidth="450">
+                <QuadCurve startX="0" startY="24" controlX="180" controlY="-10" endX="360" endY="24" styleClass="screen"/>
+                <Label text="Layar" styleClass="muted"/>
+                <GridPane fx:id="seatGrid" hgap="8" vgap="8" alignment="CENTER"/>
+                <HBox spacing="20" alignment="CENTER">
+                    <Label text="Tersedia" styleClass="legend"><graphic><Rectangle width="14" height="14" styleClass="key-free"/></graphic></Label>
+                    <Label text="Dipilih" styleClass="legend"><graphic><Rectangle width="14" height="14" styleClass="key-selected"/></graphic></Label>
+                    <Label text="Terpesan" styleClass="legend"><graphic><Rectangle width="14" height="14" styleClass="key-booked"/></graphic></Label>
+                </HBox>
+            </VBox>
+            <VBox spacing="12" minWidth="250" prefWidth="320">
+                <VBox fx:id="summary" styleClass="card" spacing="12"/>
+                <Button fx:id="btnLanjut" text="Lanjut ke Pembayaran" styleClass="btn-primary" maxWidth="Infinity" onAction="#handleLanjut"/>
+            </VBox>
+        </HBox>
+    </VBox>
+</ScrollPane>

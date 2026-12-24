@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.bioskop.bioskop_app.controller.CheckoutController" fitToWidth="true">
+    <VBox styleClass="page" spacing="18">
+        <VBox fx:id="header" spacing="12">
+            <Button text="Kembali pilih kursi" styleClass="btn-ghost" onAction="#handleKembali"/>
+        </VBox>
+        <HBox spacing="18">
+            <VBox spacing="18" HBox.hgrow="ALWAYS">
+                <VBox styleClass="card" spacing="12">
+                    <Label text="Kode promo" styleClass="section-title"/>
+                    <HBox spacing="10">
+                        <TextField fx:id="tfPromo" promptText="DISKON20 atau MEMBER10" onAction="#handlePromo" HBox.hgrow="ALWAYS"/>
+                        <Button text="Pakai" styleClass="btn-secondary" onAction="#handlePromo"/>
+                    </HBox>
+                    <Label fx:id="lblPromo" styleClass="gold"/>
+                </VBox>
+                <VBox styleClass="card" spacing="12">
+                    <Label text="Metode pembayaran" styleClass="section-title"/>
+                    <FlowPane fx:id="metodePane" hgap="10" vgap="10"/>
+                    <Label text="Pembayaran disimulasikan, tidak ada uang yang ditagih." styleClass="muted" wrapText="true"/>
+                </VBox>
+            </VBox>
+            <VBox spacing="12" minWidth="300" prefWidth="380">
+                <VBox fx:id="summary" styleClass="card" spacing="12"/>
+                <Button fx:id="btnBayar" styleClass="btn-primary" maxWidth="Infinity" onAction="#handleBayar"/>
+            </VBox>
+        </HBox>
+    </VBox>
+</ScrollPane>

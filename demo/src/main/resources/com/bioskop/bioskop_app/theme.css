@@ -1,0 +1,120 @@
+.root {
+    -bg: #0B0F19; -surface: #141B2D; -line: #24304A; -gold: #F5B942; -text: #F8FAFC; -muted: #94A3B8;
+    -fx-font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+    -fx-font-size: 14px;
+    -fx-base: -surface;
+    -fx-background: -bg;
+    -fx-control-inner-background: #101728;
+    -fx-accent: #F5B942;
+    -fx-focus-color: #F5B942;
+    -fx-faint-focus-color: transparent;
+}
+.app { -fx-background-color: -bg; }
+.label, .body { -fx-text-fill: -text; }
+.muted, .legend { -fx-text-fill: -muted; }
+.gold { -fx-text-fill: -gold; -fx-font-weight: bold; }
+.page { -fx-padding: 28; }
+.page-title { -fx-font-size: 24px; -fx-font-weight: bold; }
+.section-title { -fx-font-size: 17px; -fx-font-weight: bold; }
+.card-title { -fx-font-size: 16px; -fx-font-weight: bold; }
+.price { -fx-text-fill: -gold; -fx-font-size: 16px; -fx-font-weight: bold; }
+.total { -fx-text-fill: -gold; -fx-font-size: 18px; -fx-font-weight: bold; }
+.kpi { -fx-text-fill: -gold; -fx-font-size: 28px; -fx-font-weight: bold; }
+
+.scroll-pane, .scroll-pane > .viewport { -fx-background-color: transparent; -fx-padding: 0; }
+
+.card {
+    -fx-background-color: -surface; -fx-background-radius: 14;
+    -fx-border-color: -line; -fx-border-radius: 14; -fx-padding: 16;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 14, 0, 0, 4);
+}
+.film-card:hover { -fx-border-color: -gold; -fx-translate-y: -3; }
+
+.sidebar { -fx-background-color: -surface; -fx-padding: 24 14; -fx-border-color: -line; -fx-border-width: 0 1 0 0; }
+.logo-text { -fx-text-fill: -gold; -fx-font-size: 22px; -fx-font-weight: bold; }
+.nav { -fx-background-color: transparent; -fx-text-fill: -muted; -fx-alignment: CENTER_LEFT; -fx-padding: 11 14; -fx-background-radius: 10; -fx-cursor: hand; }
+.nav:hover { -fx-background-color: -line; -fx-text-fill: -text; }
+.nav-active, .nav-active:hover { -fx-background-color: rgba(245,185,66,0.16); -fx-text-fill: -gold; -fx-font-weight: bold; }
+
+.text-field, .password-field, .combo-box, .date-picker > .text-field {
+    -fx-background-color: -fx-control-inner-background; -fx-background-radius: 9;
+    -fx-border-color: -line; -fx-border-radius: 9; -fx-text-fill: -text; -fx-prompt-text-fill: #64748B;
+}
+.text-field, .password-field { -fx-padding: 10 12; }
+.text-field:focused, .password-field:focused, .combo-box:focused { -fx-border-color: -gold; }
+.date-picker > .text-field { -fx-background-radius: 9 0 0 9; }
+.text-area { -fx-background-color: -line; -fx-background-radius: 9; -fx-padding: 1; }
+
+.btn-primary, .btn-secondary, .btn-danger, .btn-ghost { -fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 10 18; -fx-font-weight: bold; -fx-cursor: hand; }
+.btn-primary { -fx-background-color: -gold; -fx-text-fill: #0B0F19; }
+.btn-primary:hover { -fx-background-color: #FFCD66; -fx-effect: dropshadow(gaussian, rgba(245,185,66,0.45), 12, 0, 0, 2); }
+.btn-secondary { -fx-background-color: -line; -fx-text-fill: -text; }
+.btn-secondary:hover { -fx-background-color: #33436A; }
+.btn-danger { -fx-background-color: transparent; -fx-border-color: #F87171; -fx-text-fill: #F87171; }
+.btn-danger:hover { -fx-background-color: rgba(248,113,113,0.15); }
+.btn-ghost { -fx-background-color: transparent; -fx-text-fill: -muted; -fx-padding: 4 0; }
+.btn-ghost:hover { -fx-text-fill: -gold; }
+
+.chip, .pay-option, .segment .toggle-button {
+    -fx-background-color: -surface; -fx-text-fill: -muted; -fx-border-color: -line;
+    -fx-background-radius: 20; -fx-border-radius: 20; -fx-padding: 8 16; -fx-cursor: hand;
+}
+.pay-option { -fx-background-radius: 12; -fx-border-radius: 12; -fx-padding: 18 24; -fx-min-width: 180; }
+.chip:hover, .pay-option:hover { -fx-border-color: -gold; -fx-text-fill: -text; }
+.chip:selected, .pay-option:selected, .segment .toggle-button:selected {
+    -fx-background-color: -gold; -fx-border-color: -gold; -fx-text-fill: #0B0F19; -fx-font-weight: bold;
+}
+
+.brand { -fx-padding: 56; -fx-background-color: linear-gradient(to bottom right, #3A1220, #1A1830 45%, #0B0F19); }
+.brand-title { -fx-font-size: 46px; -fx-font-weight: bold; -fx-text-fill: -gold; }
+.brand-sub { -fx-font-size: 17px; -fx-text-fill: #CBD5E1; }
+.auth-pane { -fx-padding: 36 48; -fx-background-color: -bg; }
+
+.hero {
+    -fx-padding: 28; -fx-background-radius: 18; -fx-border-radius: 18; -fx-border-color: -line;
+    -fx-background-color: linear-gradient(to right, #241A33, #141B2D);
+}
+.hero-title { -fx-font-size: 36px; -fx-font-weight: bold; }
+.poster { -fx-background-radius: 10; -fx-padding: 12; -fx-background-color: linear-gradient(to bottom right, #475569, #1E293B); }
+.genre-comedy { -fx-background-color: linear-gradient(to bottom right, #B45309, #431407); }
+.genre-horror { -fx-background-color: linear-gradient(to bottom right, #7F1D1D, #1C0A0A); }
+.genre-scifi { -fx-background-color: linear-gradient(to bottom right, #0E7490, #082F49); }
+.genre-animation { -fx-background-color: linear-gradient(to bottom right, #7C3AED, #831843); }
+.genre-action, .genre-adventure, .genre-thriller { -fx-background-color: linear-gradient(to bottom right, #166534, #052E16); }
+.genre-romance, .genre-drama { -fx-background-color: linear-gradient(to bottom right, #9D174D, #312E81); }
+.poster-title { -fx-font-size: 20px; -fx-font-weight: bold; }
+.rating { -fx-background-color: rgba(0,0,0,0.55); -fx-text-fill: -gold; -fx-padding: 3 8; -fx-background-radius: 6; -fx-font-size: 12px; -fx-font-weight: bold; }
+
+.step { -fx-padding: 6 14; -fx-background-radius: 16; }
+.step-on { -fx-background-color: -gold; -fx-text-fill: #0B0F19; -fx-font-weight: bold; }
+.step-off { -fx-background-color: -surface; -fx-text-fill: -muted; }
+
+.screen { -fx-stroke: -gold; -fx-stroke-width: 4; -fx-fill: transparent; -fx-effect: dropshadow(gaussian, rgba(245,185,66,0.8), 22, 0.1, 0, 8); }
+.seat { -fx-background-color: #24304A; -fx-text-fill: -text; -fx-background-radius: 10 10 4 4; -fx-padding: 0; -fx-font-size: 12px; -fx-cursor: hand; }
+.seat:hover { -fx-background-color: #3B4C77; }
+.seat:selected { -fx-background-color: -gold; -fx-text-fill: #0B0F19; -fx-font-weight: bold; }
+.seat-booked, .seat-booked:disabled { -fx-background-color: #7F1D1D; -fx-opacity: 0.75; }
+.key-free { -fx-fill: #24304A; }
+.key-selected { -fx-fill: #F5B942; }
+.key-booked { -fx-fill: #7F1D1D; }
+
+.ticket { -fx-background-color: -surface; -fx-background-radius: 18; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 24, 0, 0, 8); }
+.ticket-head { -fx-background-color: -gold; -fx-background-radius: 18 18 0 0; -fx-padding: 18 20; }
+.ticket-head .label { -fx-text-fill: #0B0F19; -fx-font-weight: bold; }
+.ticket-head .ticket-film { -fx-font-size: 24px; }
+.ticket-body { -fx-padding: 18 20; }
+.perforation { -fx-stroke: #3B4C77; -fx-stroke-width: 2; -fx-stroke-dash-array: 6 7; }
+.booking-code { -fx-font-size: 34px; -fx-font-weight: bold; }
+
+.table-view { -fx-background-color: -surface; -fx-border-color: -line; }
+.table-view .column-header-background, .table-view .column-header, .table-view .filler { -fx-background-color: -line; }
+.table-view .column-header .label { -fx-text-fill: -text; -fx-font-weight: bold; -fx-padding: 6 4; }
+.table-row-cell { -fx-background-color: -surface; -fx-cell-size: 38; }
+.table-row-cell:odd { -fx-background-color: #111829; }
+.table-row-cell:hover { -fx-background-color: #1E2842; }
+.table-row-cell:selected { -fx-background-color: #4A3D1F; }
+.table-cell { -fx-text-fill: -text; -fx-alignment: CENTER_LEFT; }
+.dialog-pane { -fx-background-color: #141B2D; }
+.dialog-pane > .content.label { -fx-text-fill: #F8FAFC; }
+.pay-option { -fx-background-color: -bg; -fx-text-fill: -text; }
+.pay-option:selected { -fx-background-color: -gold; -fx-text-fill: #0B0F19; }
