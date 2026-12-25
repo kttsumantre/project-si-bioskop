@@ -1,20 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.shape.*?>
 
-<ScrollPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.bioskop.bioskop_app.controller.KatalogController" fitToWidth="true">
-    <VBox styleClass="page" spacing="22">
-        <HBox fx:id="hero" styleClass="hero" spacing="28" alignment="CENTER_LEFT"/>
-        <HBox spacing="16" alignment="CENTER_LEFT">
-            <Label text="Film di bioskop" styleClass="page-title"/>
-            <Region HBox.hgrow="ALWAYS"/>
-            <TextField fx:id="tfSearch" promptText="Cari judul film" prefWidth="280"/>
-        </HBox>
-        <FlowPane fx:id="genreChips" hgap="8" vgap="8"/>
-        <FlowPane fx:id="filmGrid" hgap="18" vgap="18"/>
+<ScrollPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.bioskop.bioskop_app.controller.KatalogController" fitToWidth="true">
+    <VBox styleClass="page" spacing="28">
+        <!-- Cinematic Widescreen Hero Spotlight -->
+        <VBox fx:id="heroWrapper" spacing="12">
+            <StackPane fx:id="heroShell" styleClass="hero-shell" minHeight="320">
+                <Region styleClass="hero-scrim"/>
+                <HBox fx:id="hero" styleClass="hero-content" spacing="36" alignment="CENTER_LEFT"/>
+            </StackPane>
+            <HBox fx:id="heroControls" alignment="CENTER" spacing="10"/>
+        </VBox>
+
+        <!-- Section Header + Search & Filters -->
+        <VBox spacing="14">
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <VBox spacing="2">
+                    <Label fx:id="lblHeading" text="Sedang Tayang" styleClass="page-title"/>
+                    <Label fx:id="lblSubheading" text="Pilih film untuk melihat jadwal studio dan memilih kursi." styleClass="page-subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="tfSearch" promptText="Cari judul film..." prefWidth="250"/>
+                <ComboBox fx:id="cbRating" prefWidth="128"/>
+                <ComboBox fx:id="cbSort" prefWidth="162"/>
+            </HBox>
+            <FlowPane fx:id="genreChips" hgap="8" vgap="8"/>
+        </VBox>
+
+        <!-- Editorial 2:3 Movie Poster Grid -->
+        <FlowPane fx:id="filmGrid" hgap="24" vgap="28"/>
     </VBox>
 </ScrollPane>

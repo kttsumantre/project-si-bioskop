@@ -22,11 +22,11 @@ public final class Navigator {
         Scene scene = new Scene(loader("login-view").load());
         scene.getStylesheets().add(stylesheet());
         stage.setScene(scene);
-        stage.setTitle("Bioskop XXI Pro");
+        stage.setTitle("Cinema XXI Pro — Sistem Pemesanan Tiket Bioskop");
         stage.getIcons().add(new Image(Objects.requireNonNull(Navigator.class.getResourceAsStream(BASE + "images/logo.png"))));
         Rectangle2D screen = Screen.getPrimary().getVisualBounds();
-        stage.setMinWidth(Math.min(1000, screen.getWidth()));
-        stage.setMinHeight(Math.min(640, screen.getHeight()));
+        stage.setMinWidth(Math.min(1040, screen.getWidth()));
+        stage.setMinHeight(Math.min(680, screen.getHeight()));
         windowed();
         stage.show();
     }
@@ -40,11 +40,13 @@ public final class Navigator {
     public static Stage stage() { return stage; }
 
     public static void showHome(boolean admin) {
+        stage.setTitle(admin ? "Cinema XXI Pro — Backoffice Admin" : "Cinema XXI Pro — Beli Tiket Bioskop");
         setRoot(admin ? "admin-view" : "customer-view");
         stage.setMaximized(true);
     }
     public static void showLogin() {
         SessionManager.clear();
+        stage.setTitle("Cinema XXI Pro — Masuk / Buat Akun");
         setRoot("login-view");
         stage.setMaximized(false);
         windowed();
@@ -52,8 +54,8 @@ public final class Navigator {
 
     private static void windowed() {
         Rectangle2D screen = Screen.getPrimary().getVisualBounds();
-        stage.setWidth(Math.min(1080, screen.getWidth()));
-        stage.setHeight(Math.min(700, screen.getHeight()));
+        stage.setWidth(Math.min(1160, screen.getWidth()));
+        stage.setHeight(Math.min(740, screen.getHeight()));
         stage.centerOnScreen();
     }
     private static void setRoot(String name) {

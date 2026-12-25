@@ -1,34 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.shape.*?>
 
-<ScrollPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.bioskop.bioskop_app.controller.CheckoutController" fitToWidth="true">
-    <VBox styleClass="page" spacing="18">
+<ScrollPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.bioskop.bioskop_app.controller.CheckoutController" fitToWidth="true">
+    <VBox styleClass="page" spacing="20">
         <VBox fx:id="header" spacing="12">
-            <Button text="Kembali pilih kursi" styleClass="btn-ghost" onAction="#handleKembali"/>
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Button text="← Kembali Ubah Kursi" styleClass="btn-ghost" onAction="#handleKembali"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <HBox styleClass="alert-warning" alignment="CENTER_LEFT" spacing="8">
+                    <Label text="Sisa waktu pemesanan:" styleClass="caption" style="-fx-text-fill: #FACC15;"/>
+                    <Label fx:id="lblTimer" text="10:00" style="-fx-text-fill: #FEF08A; -fx-font-weight: bold; -fx-font-family: Consolas;"/>
+                </HBox>
+            </HBox>
         </VBox>
-        <HBox spacing="18">
+
+        <HBox spacing="24" alignment="TOP_LEFT">
             <VBox spacing="18" HBox.hgrow="ALWAYS">
                 <VBox styleClass="card" spacing="12">
-                    <Label text="Kode promo" styleClass="section-title"/>
-                    <HBox spacing="10">
-                        <TextField fx:id="tfPromo" promptText="DISKON20 atau MEMBER10" onAction="#handlePromo" HBox.hgrow="ALWAYS"/>
-                        <Button text="Pakai" styleClass="btn-secondary" onAction="#handlePromo"/>
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="Kode Promo" styleClass="section-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="btnHapusPromo" text="Hapus Promo" styleClass="btn-ghost, btn-sm" onAction="#handleHapusPromo" visible="false" managed="false"/>
                     </HBox>
-                    <Label fx:id="lblPromo" styleClass="gold"/>
+                    <HBox spacing="10">
+                        <TextField fx:id="tfPromo" promptText="Masukkan kode promo" onAction="#handlePromo" HBox.hgrow="ALWAYS"/>
+                        <Button text="Terapkan" styleClass="btn-outline-gold" onAction="#handlePromo"/>
+                    </HBox>
+                    <HBox fx:id="quickPromos" spacing="8" alignment="CENTER_LEFT"/>
+                    <Label fx:id="lblPromo" visible="false" managed="false"/>
                 </VBox>
-                <VBox styleClass="card" spacing="12">
-                    <Label text="Metode pembayaran" styleClass="section-title"/>
-                    <FlowPane fx:id="metodePane" hgap="10" vgap="10"/>
-                    <Label text="Pembayaran disimulasikan, tidak ada uang yang ditagih." styleClass="muted" wrapText="true"/>
+
+                <VBox styleClass="card" spacing="14">
+                    <Label text="Metode Pembayaran" styleClass="section-title"/>
+                    <VBox fx:id="metodePane" spacing="10"/>
+                    <Label text="Pembayaran digital langsung dikonfirmasi LUNAS. Pilihan Bayar di Kasir akan mengunci kursi hingga dilunasi di loket."
+                           styleClass="caption" wrapText="true"/>
                 </VBox>
             </VBox>
-            <VBox spacing="12" minWidth="300" prefWidth="380">
-                <VBox fx:id="summary" styleClass="card" spacing="12"/>
+
+            <VBox spacing="12" minWidth="340" prefWidth="390">
+                <VBox fx:id="summary" styleClass="card-elevated" spacing="12"/>
                 <Button fx:id="btnBayar" styleClass="btn-primary" maxWidth="Infinity" onAction="#handleBayar"/>
             </VBox>
         </HBox>

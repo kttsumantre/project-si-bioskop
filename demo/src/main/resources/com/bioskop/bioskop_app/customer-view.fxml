@@ -1,22 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.shape.*?>
 
-<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.bioskop.bioskop_app.controller.CustomerController" styleClass="app">
-    <left>
-        <VBox styleClass="sidebar" spacing="6" minWidth="220" prefWidth="220">
-            <Label text="XXI Pro" styleClass="logo-text"/>
-            <Label fx:id="lblUser" styleClass="muted"/>
-            <Region minHeight="18"/>
-            <Button fx:id="navBeranda" text="Beranda" styleClass="nav" maxWidth="Infinity" onAction="#showBeranda"/>
-            <Button fx:id="navRiwayat" text="Riwayat Tiket" styleClass="nav" maxWidth="Infinity" onAction="#showRiwayat"/>
-            <Region VBox.vgrow="ALWAYS"/>
-            <Button text="Logout" styleClass="nav" maxWidth="Infinity" onAction="#handleLogout"/>
-        </VBox>
-    </left>
-    <center><StackPane fx:id="content"/></center>
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.bioskop.bioskop_app.controller.CustomerController" styleClass="app">
+    <top>
+        <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="24">
+            <!-- Brand Clickable -->
+            <HBox fx:id="brandBox" alignment="CENTER_LEFT" spacing="12" style="-fx-cursor: hand;" onMouseClicked="#handleBrandClick"/>
+
+            <!-- Primary Cinema XXI Navigation -->
+            <HBox alignment="CENTER_LEFT" spacing="4">
+                <Button fx:id="navBeranda" text="Sedang Tayang" styleClass="topnav-btn" onAction="#showBeranda"/>
+                <Button fx:id="navComingSoon" text="Akan Tayang" styleClass="topnav-btn" onAction="#showComingSoon"/>
+                <Button fx:id="navPromo" text="Promo" styleClass="topnav-btn" onAction="#showPromo"/>
+                <Button fx:id="navRiwayat" text="Tiket Saya" styleClass="topnav-btn" onAction="#showRiwayat"/>
+            </HBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <!-- Active Promo Pill (visible when user picked a promo) -->
+            <Label fx:id="lblActivePromo" styleClass="badge, badge-gold" visible="false" managed="false"/>
+
+            <!-- Member Pill + Logout -->
+            <HBox styleClass="user-pill" alignment="CENTER_LEFT" spacing="10">
+                <StackPane fx:id="avatarHolder"/>
+                <VBox spacing="1" alignment="CENTER_LEFT">
+                    <Label fx:id="lblUser" styleClass="card-title" style="-fx-font-size: 13px;"/>
+                    <Label text="Member Cinema XXI" styleClass="caption" style="-fx-font-size: 11px;"/>
+                </VBox>
+            </HBox>
+            <Button text="Keluar" styleClass="btn-secondary, btn-sm" onAction="#handleLogout"/>
+        </HBox>
+    </top>
+    <center>
+        <StackPane fx:id="content"/>
+    </center>
 </BorderPane>

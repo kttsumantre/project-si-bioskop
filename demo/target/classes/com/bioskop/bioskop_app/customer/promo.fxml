@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.bioskop.bioskop_app.controller.PromoController" fitToWidth="true">
+    <VBox styleClass="page" spacing="22">
+        <VBox spacing="4">
+            <Label text="Promo &amp; Voucher" styleClass="page-title"/>
+            <Label text="Pilih voucher untuk langsung diterapkan pada pembayaran tiket Anda." styleClass="page-subtitle"/>
+        </VBox>
+
+        <FlowPane fx:id="voucherGrid" hgap="20" vgap="20"/>
+
+        <VBox styleClass="card-subtle" spacing="6" maxWidth="860">
+            <Label text="Ketentuan Penggunaan" styleClass="card-title"/>
+            <Label text="• Satu transaksi hanya dapat menggunakan satu kode promo aktif." styleClass="muted"/>
+            <Label text="• Potongan dihitung otomatis dari subtotal tiket pada halaman Pembayaran." styleClass="muted"/>
+            <Label text="• Berlaku untuk studio Regular 2D, IMAX, dan The Premiere." styleClass="muted"/>
+        </VBox>
+    </VBox>
+</ScrollPane>

@@ -33,7 +33,14 @@ public class JadwalService implements CrudService<Jadwal> {
         return Db.query(SELECT + "ORDER BY j.tanggal, j.jam_tayang, j.studio", JadwalService::map);
     }
 
-    /** Jadwal yang masih bisa dipesan. */
+    /** Semua jadwal mendatang lintas film (untuk badge format studio di katalog). */
+    public List<Jadwal> getSemuaMendatang() {
+        return Db.query(SELECT + "WHERE j.tanggal>=? ORDER BY j.tanggal, j.jam_tayang",
+                        JadwalService::map, LocalDate.now().toString())
+                .stream().filter(j -> !j.sudahLewat()).toList();
+    }
+
+    /** Jadwal yang masih bisa dipesan untuk satu film. */
     public List<Jadwal> getMendatang(Film film) {
         return Db.query(SELECT + "WHERE j.id_film=? AND j.tanggal>=? ORDER BY j.tanggal, j.jam_tayang",
                         JadwalService::map, film.getId(), LocalDate.now().toString())

@@ -1,16 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.shape.*?>
 
-<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.bioskop.bioskop_app.controller.RiwayatController" styleClass="page" spacing="16">
-    <HBox alignment="CENTER_LEFT">
-        <Label text="Riwayat tiket" styleClass="page-title"/>
-        <Region HBox.hgrow="ALWAYS"/>
-        <Button fx:id="btnLihat" text="Lihat E-Tiket" styleClass="btn-primary" onAction="#handleLihat"/>
-    </HBox>
-    <TableView fx:id="table" VBox.vgrow="ALWAYS"/>
-</VBox>
+<ScrollPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.bioskop.bioskop_app.controller.RiwayatController" fitToWidth="true">
+    <VBox styleClass="page" spacing="22">
+        <HBox alignment="CENTER_LEFT" spacing="16">
+            <VBox spacing="2">
+                <Label text="Tiket Saya" styleClass="page-title"/>
+                <Label text="Riwayat pemesanan dan E-Ticket aktif milik Anda." styleClass="page-subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Pesan Tiket Baru" styleClass="btn-primary" onAction="#handlePesanBaru"/>
+        </HBox>
+
+        <HBox spacing="14">
+            <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS" spacing="4">
+                <Label text="Total Pesanan" styleClass="caption"/>
+                <Label fx:id="lblTotalPesanan" text="0" styleClass="kpi"/>
+            </VBox>
+            <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS" spacing="4">
+                <Label text="Tiket Lunas" styleClass="caption"/>
+                <Label fx:id="lblLunas" text="0" styleClass="kpi"/>
+            </VBox>
+            <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS" spacing="4">
+                <Label text="Menunggu Kasir" styleClass="caption"/>
+                <Label fx:id="lblMenunggu" text="0" styleClass="kpi"/>
+            </VBox>
+            <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS" spacing="4">
+                <Label text="Total Pengeluaran" styleClass="caption"/>
+                <Label fx:id="lblBelanja" text="Rp 0" styleClass="kpi-gold"/>
+            </VBox>
+        </HBox>
+
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <HBox fx:id="filterChips" spacing="8" alignment="CENTER_LEFT"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="tfSearch" promptText="Cari kode booking, film, atau studio..." prefWidth="280"/>
+        </HBox>
+
+        <VBox fx:id="ticketList" spacing="14"/>
+    </VBox>
+</ScrollPane>

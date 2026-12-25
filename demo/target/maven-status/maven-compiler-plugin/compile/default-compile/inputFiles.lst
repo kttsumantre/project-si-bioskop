@@ -2,12 +2,14 @@ C:\Users\koman\Downloads\bioskop-app-pro-v3\bioskop-app-pro\demo\src\main\java\c
 C:\Users\koman\Downloads\bioskop-app-pro-v3\bioskop-app-pro\demo\src\main\java\com\bioskop\bioskop_app\controller\BookingContext.java
 C:\Users\koman\Downloads\bioskop-app-pro-v3\bioskop-app-pro\demo\src\main\java\com\bioskop\bioskop_app\controller\CheckoutController.java
 C:\Users\koman\Downloads\bioskop-app-pro-v3\bioskop-app-pro\demo\src\main\java\com\bioskop\bioskop_app\controller\CustomerController.java
+C:\Users\koman\Downloads\bioskop-app-pro-v3\bioskop-app-pro\demo\src\main\java\com\bioskop\bioskop_app\controller\DetailFilmController.java
 C:\Users\koman\Downloads\bioskop-app-pro-v3\bioskop-app-pro\demo\src\main\java\com\bioskop\bioskop_app\controller\FilmController.java
 C:\Users\koman\Downloads\bioskop-app-pro-v3\bioskop-app-pro\demo\src\main\java\com\bioskop\bioskop_app\controller\JadwalController.java
 C:\Users\koman\Downloads\bioskop-app-pro-v3\bioskop-app-pro\demo\src\main\java\com\bioskop\bioskop_app\controller\KatalogController.java
 C:\Users\koman\Downloads\bioskop-app-pro-v3\bioskop-app-pro\demo\src\main\java\com\bioskop\bioskop_app\controller\KursiController.java
 C:\Users\koman\Downloads\bioskop-app-pro-v3\bioskop-app-pro\demo\src\main\java\com\bioskop\bioskop_app\controller\LoginController.java
 C:\Users\koman\Downloads\bioskop-app-pro-v3\bioskop-app-pro\demo\src\main\java\com\bioskop\bioskop_app\controller\PageController.java
+C:\Users\koman\Downloads\bioskop-app-pro-v3\bioskop-app-pro\demo\src\main\java\com\bioskop\bioskop_app\controller\PromoController.java
 C:\Users\koman\Downloads\bioskop-app-pro-v3\bioskop-app-pro\demo\src\main\java\com\bioskop\bioskop_app\controller\RingkasanController.java
 C:\Users\koman\Downloads\bioskop-app-pro-v3\bioskop-app-pro\demo\src\main\java\com\bioskop\bioskop_app\controller\RiwayatController.java
 C:\Users\koman\Downloads\bioskop-app-pro-v3\bioskop-app-pro\demo\src\main\java\com\bioskop\bioskop_app\controller\ShellController.java
@@ -34,4 +36,5 @@ C:\Users\koman\Downloads\bioskop-app-pro-v3\bioskop-app-pro\demo\src\main\java\c
 C:\Users\koman\Downloads\bioskop-app-pro-v3\bioskop-app-pro\demo\src\main\java\com\bioskop\bioskop_app\util\FormatUtil.java
 C:\Users\koman\Downloads\bioskop-app-pro-v3\bioskop-app-pro\demo\src\main\java\com\bioskop\bioskop_app\util\Navigator.java
 C:\Users\koman\Downloads\bioskop-app-pro-v3\bioskop-app-pro\demo\src\main\java\com\bioskop\bioskop_app\util\PasswordUtil.java
+C:\Users\koman\Downloads\bioskop-app-pro-v3\bioskop-app-pro\demo\src\main\java\com\bioskop\bioskop_app\util\PosterStore.java
 C:\Users\koman\Downloads\bioskop-app-pro-v3\bioskop-app-pro\demo\src\main\java\com\bioskop\bioskop_app\util\SessionManager.java

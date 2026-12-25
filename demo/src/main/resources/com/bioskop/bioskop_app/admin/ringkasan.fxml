@@ -1,19 +1,68 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.shape.*?>
 
-<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.bioskop.bioskop_app.controller.RingkasanController" styleClass="page" spacing="18">
-    <Label text="Ringkasan" styleClass="page-title"/>
-    <HBox spacing="16">
-        <VBox styleClass="card" HBox.hgrow="ALWAYS" prefWidth="200"><Label text="Total film" styleClass="muted"/><Label fx:id="lblFilm" text="-" styleClass="kpi"/></VBox>
-        <VBox styleClass="card" HBox.hgrow="ALWAYS" prefWidth="200"><Label text="Tiket terjual" styleClass="muted"/><Label fx:id="lblTiket" text="-" styleClass="kpi"/></VBox>
-        <VBox styleClass="card" HBox.hgrow="ALWAYS" prefWidth="260"><Label text="Total pendapatan" styleClass="muted"/><Label fx:id="lblPendapatan" text="-" styleClass="kpi"/></VBox>
-        <VBox styleClass="card" HBox.hgrow="ALWAYS" prefWidth="200"><Label text="Film aktif" styleClass="muted"/><Label fx:id="lblAktif" text="-" styleClass="kpi"/></VBox>
-    </HBox>
-    <Label text="Transaksi terbaru" styleClass="section-title"/>
-    <TableView fx:id="table" VBox.vgrow="ALWAYS"/>
-</VBox>
+<ScrollPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.bioskop.bioskop_app.controller.RingkasanController" fitToWidth="true">
+    <VBox styleClass="page" spacing="22">
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <VBox spacing="2">
+                <Label text="Dashboard Ringkasan" styleClass="page-title"/>
+                <Label fx:id="lblTanggal" styleClass="page-subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Kelola Film" styleClass="btn-secondary, btn-sm" onAction="#goFilm"/>
+            <Button text="Kelola Jadwal" styleClass="btn-secondary, btn-sm" onAction="#goJadwal"/>
+            <Button text="Muat Ulang" styleClass="btn-outline-gold, btn-sm" onAction="#handleRefresh"/>
+        </HBox>
+
+        <HBox spacing="16">
+            <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS" prefWidth="240" spacing="5">
+                <Label text="Total Pendapatan" styleClass="caption"/>
+                <Label fx:id="lblPendapatan" text="Rp 0" styleClass="kpi-gold"/>
+                <Label fx:id="lblPendapatanSub" text="0 transaksi lunas" styleClass="caption"/>
+            </VBox>
+            <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS" prefWidth="190" spacing="5">
+                <Label text="Tiket Terjual" styleClass="caption"/>
+                <Label fx:id="lblTiket" text="0" styleClass="kpi"/>
+                <Label fx:id="lblTiketSub" text="Total kursi terjual" styleClass="caption"/>
+            </VBox>
+            <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS" prefWidth="190" spacing="5">
+                <Label text="Film Aktif" styleClass="caption"/>
+                <Label fx:id="lblAktif" text="0" styleClass="kpi"/>
+                <Label fx:id="lblFilmSub" text="dari 0 total film" styleClass="caption"/>
+            </VBox>
+            <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS" prefWidth="210" spacing="5" style="-fx-cursor: hand;" onMouseClicked="#goTransaksi">
+                <Label text="Menunggu Kasir" styleClass="caption"/>
+                <Label fx:id="lblMenunggu" text="0" styleClass="kpi"/>
+                <Label fx:id="lblMenungguSub" text="Klik untuk verifikasi →" styleClass="caption"/>
+            </VBox>
+        </HBox>
+
+        <HBox spacing="18">
+            <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="14" minWidth="380">
+                <Label text="Pendapatan per Film" styleClass="section-title"/>
+                <Separator/>
+                <VBox fx:id="filmChartBox" spacing="12"/>
+            </VBox>
+
+            <VBox styleClass="card" prefWidth="360" minWidth="320" spacing="14">
+                <Label text="Status &amp; Metode Pembayaran" styleClass="section-title"/>
+                <Separator/>
+                <VBox fx:id="statusChartBox" spacing="10"/>
+                <Separator/>
+                <VBox fx:id="methodChartBox" spacing="8"/>
+            </VBox>
+        </HBox>
+
+        <VBox styleClass="card" spacing="14">
+            <HBox alignment="CENTER_LEFT">
+                <Label text="Transaksi Terbaru" styleClass="section-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Lihat Semua →" styleClass="btn-ghost" onAction="#goTransaksi"/>
+            </HBox>
+            <TableView fx:id="table" prefHeight="340"/>
+        </VBox>
+    </VBox>
+</ScrollPane>

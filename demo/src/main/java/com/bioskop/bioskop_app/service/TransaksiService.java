@@ -17,6 +17,7 @@ import java.util.*;
 public class TransaksiService {
     public static final String KASIR = "Bayar di Kasir";
     public static final int MAKS_KURSI = 8;
+    public static final int KAPASITAS_STUDIO = 40;
     private static final SecureRandom RANDOM = new SecureRandom();
     private static final String SELECT = """
             SELECT t.*, u.nama_lengkap, f.title, j.studio, j.tanggal, j.jam_tayang
@@ -29,6 +30,21 @@ public class TransaksiService {
     public Set<String> getBookedSeats(int idJadwal) {
         return new HashSet<>(Db.query("SELECT nomor_kursi FROM kursi_terpesan WHERE id_jadwal=?",
                 rs -> rs.getString(1), idJadwal));
+    }
+
+    /** Jumlah kursi terpesan per id_jadwal untuk tampilan okupansi real-time. */
+    public Map<Integer, Integer> getBookedCounts() {
+        Map<Integer, Integer> map = new HashMap<>();
+        Db.query("SELECT id_jadwal, COUNT(*) AS cnt FROM kursi_terpesan GROUP BY id_jadwal", rs -> {
+            map.put(rs.getInt("id_jadwal"), rs.getInt("cnt"));
+            return null;
+        });
+        return map;
+    }
+
+    public int countMenunggu() {
+        List<Integer> res = Db.query("SELECT COUNT(*) FROM transaksi WHERE status='MENUNGGU'", rs -> rs.getInt(1));
+        return res.isEmpty() ? 0 : res.get(0);
     }
 
     private String kodeBaru() {

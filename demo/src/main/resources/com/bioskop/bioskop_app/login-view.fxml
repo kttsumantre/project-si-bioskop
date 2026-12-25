@@ -1,42 +1,131 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.shape.*?>
 
-<HBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.bioskop.bioskop_app.controller.LoginController" styleClass="app">
-    <VBox styleClass="brand" alignment="CENTER_LEFT" spacing="20" HBox.hgrow="ALWAYS">
-        <ImageView fitWidth="96" fitHeight="96" preserveRatio="true"><Image url="@images/logo.png"/></ImageView>
-        <Label text="Bioskop XXI Pro" styleClass="brand-title" wrapText="true"/>
-        <Label text="Pilih film, pilih kursi, dan simpan tiket Anda dalam hitungan menit." styleClass="brand-sub" wrapText="true" maxWidth="420"/>
-    </VBox>
-    <ScrollPane fitToWidth="true" fitToHeight="true" minWidth="440" prefWidth="480">
-        <VBox alignment="CENTER" spacing="22" styleClass="auth-pane">
-            <HBox styleClass="segment" alignment="CENTER">
-                <ToggleButton fx:id="btnMasuk" text="Masuk" onAction="#showLogin" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
-                <ToggleButton fx:id="btnDaftar" text="Daftar" onAction="#showRegister" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
-            </HBox>
-            <VBox fx:id="boxLogin" spacing="10">
-                <Label text="Selamat datang kembali" styleClass="page-title"/>
-                <Label text="Username" styleClass="muted"/>
-                <TextField fx:id="tfUsername" onAction="#handleSubmit"/>
-                <Label text="Password" styleClass="muted"/>
-                <PasswordField fx:id="pfPassword" onAction="#handleSubmit"/>
-                <Button text="Masuk" styleClass="btn-primary" maxWidth="Infinity" onAction="#handleSubmit"/>
-            </VBox>
-            <VBox fx:id="boxRegister" spacing="8">
-                <Label text="Buat akun baru" styleClass="page-title"/>
-                <Label text="Nama lengkap" styleClass="muted"/>
-                <TextField fx:id="tfRegNama"/>
-                <Label text="Username" styleClass="muted"/>
-                <TextField fx:id="tfRegUsername"/>
-                <Label text="Password (minimal 6 karakter)" styleClass="muted"/>
-                <PasswordField fx:id="pfRegPassword"/>
-                <Label text="Ulangi password" styleClass="muted"/>
-                <PasswordField fx:id="pfRegUlang" onAction="#handleSubmit"/>
-                <Button text="Daftar" styleClass="btn-primary" maxWidth="Infinity" onAction="#handleSubmit"/>
+<HBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.bioskop.bioskop_app.controller.LoginController" styleClass="app">
+
+    <!-- Left: Full-Bleed Atmospheric Cinema Auditorium Backdrop -->
+    <StackPane fx:id="backdropPane" HBox.hgrow="ALWAYS" minWidth="440">
+        <Region styleClass="login-scrim"/>
+        <BorderPane styleClass="login-brand-overlay">
+            <top>
+                <HBox fx:id="brandHeader" alignment="CENTER_LEFT" spacing="12"/>
+            </top>
+            <bottom>
+                <VBox spacing="12" maxWidth="460">
+                    <Label text="Pengalaman Menonton Terbaik di Setiap Studio." styleClass="brand-title" wrapText="true"/>
+                    <Label text="Pilih jadwal tayang, tentukan kursi secara real-time, dan simpan E-Ticket QR langsung dari akun Anda."
+                           styleClass="brand-sub" wrapText="true"/>
+                    <HBox spacing="8" style="-fx-padding: 6 0 0 0;">
+                        <Label text="REGULAR 2D" styleClass="badge, badge-regular"/>
+                        <Label text="IMAX" styleClass="badge, badge-imax"/>
+                        <Label text="THE PREMIERE" styleClass="badge, badge-premiere"/>
+                    </HBox>
+                </VBox>
+            </bottom>
+        </BorderPane>
+    </StackPane>
+
+    <!-- Right: Clean Auth Form (No Demo Account Clutter) -->
+    <ScrollPane fitToWidth="true" fitToHeight="true" minWidth="460" prefWidth="500">
+        <VBox alignment="CENTER" spacing="20" styleClass="auth-pane">
+            <VBox maxWidth="360" spacing="20">
+                <!-- Mode Switcher -->
+                <HBox styleClass="segment" alignment="CENTER" spacing="4">
+                    <ToggleButton fx:id="btnMasuk" text="Masuk" onAction="#showLogin" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    <ToggleButton fx:id="btnDaftar" text="Buat Akun" onAction="#showRegister" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                </HBox>
+
+                <!-- Inline Validation / Status Banner -->
+                <HBox fx:id="alertBox" alignment="CENTER_LEFT" spacing="10" visible="false" managed="false">
+                    <Label fx:id="lblAlert" wrapText="true" HBox.hgrow="ALWAYS"/>
+                </HBox>
+
+                <!-- LOGIN FORM -->
+                <VBox fx:id="boxLogin" spacing="16">
+                    <VBox spacing="4">
+                        <Label text="Masuk ke Akun" styleClass="page-title"/>
+                        <Label text="Gunakan akun yang terdaftar untuk mengakses layanan Cinema XXI." styleClass="page-subtitle" wrapText="true"/>
+                    </VBox>
+
+                    <VBox spacing="6">
+                        <Label text="Username" styleClass="text-secondary"/>
+                        <TextField fx:id="tfUsername" promptText="Masukkan username" onAction="#handleSubmit"/>
+                    </VBox>
+
+                    <VBox spacing="6">
+                        <HBox alignment="CENTER_LEFT">
+                            <Label text="Password" styleClass="text-secondary"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button fx:id="btnToggleLoginPw" text="Tampilkan" styleClass="btn-ghost, btn-sm" onAction="#toggleLoginPassword"/>
+                        </HBox>
+                        <StackPane>
+                            <PasswordField fx:id="pfPassword" promptText="Masukkan password" onAction="#handleSubmit"/>
+                            <TextField fx:id="tfPasswordVisible" promptText="Masukkan password" onAction="#handleSubmit" visible="false" managed="false"/>
+                        </StackPane>
+                    </VBox>
+
+                    <Button text="Masuk" styleClass="btn-primary" maxWidth="Infinity" onAction="#handleSubmit"/>
+
+                    <HBox alignment="CENTER" spacing="4">
+                        <Label text="Belum memiliki akun?" styleClass="muted"/>
+                        <Button text="Daftar di sini" styleClass="btn-ghost" onAction="#showRegister"/>
+                    </HBox>
+                </VBox>
+
+                <!-- REGISTER FORM -->
+                <VBox fx:id="boxRegister" spacing="12">
+                    <VBox spacing="4">
+                        <Label text="Buat Akun Baru" styleClass="page-title"/>
+                        <Label text="Daftar untuk memesan tiket dan menyimpan riwayat E-Ticket Anda." styleClass="page-subtitle" wrapText="true"/>
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <Label text="Nama Lengkap" styleClass="text-secondary"/>
+                        <TextField fx:id="tfRegNama" promptText="Nama lengkap Anda"/>
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <Label text="Username" styleClass="text-secondary"/>
+                        <TextField fx:id="tfRegUsername" promptText="Huruf, angka, titik, atau garis bawah"/>
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <HBox alignment="CENTER_LEFT">
+                            <Label text="Password" styleClass="text-secondary"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button fx:id="btnToggleRegPw" text="Tampilkan" styleClass="btn-ghost, btn-sm" onAction="#toggleRegPassword"/>
+                        </HBox>
+                        <StackPane>
+                            <PasswordField fx:id="pfRegPassword" promptText="Minimal 6 karakter"/>
+                            <TextField fx:id="tfRegPasswordVisible" promptText="Minimal 6 karakter" visible="false" managed="false"/>
+                        </StackPane>
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <StackPane fx:id="pwTrack" styleClass="pw-bar-track" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT">
+                                <Region fx:id="pwFill" maxHeight="4" minHeight="4" prefWidth="0"/>
+                            </StackPane>
+                            <Label fx:id="lblPwStrength" text="Min. 6 karakter" styleClass="caption"/>
+                        </HBox>
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <HBox alignment="CENTER_LEFT">
+                            <Label text="Konfirmasi Password" styleClass="text-secondary"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="lblPwMatch" styleClass="caption"/>
+                        </HBox>
+                        <PasswordField fx:id="pfRegUlang" promptText="Ulangi password" onAction="#handleSubmit"/>
+                    </VBox>
+
+                    <Button text="Buat Akun" styleClass="btn-primary" maxWidth="Infinity" onAction="#handleSubmit"/>
+
+                    <HBox alignment="CENTER" spacing="4">
+                        <Label text="Sudah punya akun?" styleClass="muted"/>
+                        <Button text="Masuk" styleClass="btn-ghost" onAction="#showLogin"/>
+                    </HBox>
+                </VBox>
             </VBox>
         </VBox>
     </ScrollPane>

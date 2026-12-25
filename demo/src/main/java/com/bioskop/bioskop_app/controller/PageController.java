@@ -7,5 +7,9 @@ public abstract class PageController<S extends ShellController> {
         this.shell = shell;
         Ui.guard(this::onShow);
     }
+
     protected abstract void onShow();
+
+    /** Dipanggil sebelum berpindah ke halaman lain (mis. menghentikan timer). */
+    protected void onHide() { }
 }

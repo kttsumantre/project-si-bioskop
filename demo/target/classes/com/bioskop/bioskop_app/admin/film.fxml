@@ -1,30 +1,82 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.shape.*?>
 
-<HBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.bioskop.bioskop_app.controller.FilmController" styleClass="page" spacing="18">
-    <VBox spacing="12" HBox.hgrow="ALWAYS" minWidth="0">
-        <Label text="Manajemen film" styleClass="page-title"/>
-        <TextField fx:id="tfSearch" promptText="Cari judul, genre, atau status"/>
+<HBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.bioskop.bioskop_app.controller.FilmController" styleClass="page-compact" spacing="20">
+
+    <VBox spacing="14" HBox.hgrow="ALWAYS" minWidth="0">
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label text="Manajemen Film" styleClass="page-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblCountSummary" styleClass="badge, badge-muted"/>
+        </HBox>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <HBox fx:id="statusChips" spacing="6" alignment="CENTER_LEFT"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="tfSearch" promptText="Cari judul atau genre..." prefWidth="240"/>
+        </HBox>
+
         <TableView fx:id="table" VBox.vgrow="ALWAYS"/>
     </VBox>
-    <ScrollPane fitToWidth="true" minWidth="300" prefWidth="320">
-        <VBox styleClass="card" spacing="7">
-            <Label fx:id="lblForm" styleClass="section-title"/>
-            <Label text="Judul" styleClass="muted"/><TextField fx:id="tfTitle"/>
-            <Label text="Genre" styleClass="muted"/><ComboBox fx:id="cbGenre" maxWidth="Infinity"/>
-            <Label text="Durasi (menit)" styleClass="muted"/><TextField fx:id="tfDuration"/>
-            <Label text="Harga tiket (Rp)" styleClass="muted"/><TextField fx:id="tfPrice" promptText="45000"/>
-            <Label text="Rating usia" styleClass="muted"/><ComboBox fx:id="cbRating" maxWidth="Infinity"/>
-            <Label text="Status" styleClass="muted"/><ComboBox fx:id="cbStatus" maxWidth="Infinity"/>
-            <Label text="Sinopsis" styleClass="muted"/><TextArea fx:id="taSinopsis" prefRowCount="4" wrapText="true"/>
-            <Button fx:id="btnSimpan" styleClass="btn-primary" maxWidth="Infinity" onAction="#handleSimpan"/>
-            <Button text="Kosongkan Form" styleClass="btn-secondary" maxWidth="Infinity" onAction="#handleBaru"/>
-            <Button fx:id="btnHapus" text="Hapus Film" styleClass="btn-danger" maxWidth="Infinity" onAction="#handleHapus"/>
+
+    <ScrollPane fitToWidth="true" minWidth="345" prefWidth="365">
+        <VBox styleClass="card-elevated" spacing="11">
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <StackPane fx:id="posterPreviewHolder"/>
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label fx:id="lblForm" text="Tambah Film Baru" styleClass="section-title"/>
+                    <Label text="Pilih file PNG/JPG untuk memasang poster film." styleClass="caption" wrapText="true"/>
+                    <Button text="Pilih Poster..." styleClass="btn-secondary, btn-sm" onAction="#handlePilihPoster"/>
+                </VBox>
+            </HBox>
+
+            <Separator/>
+
+            <VBox spacing="4">
+                <Label text="Judul Film" styleClass="text-secondary"/>
+                <TextField fx:id="tfTitle" promptText="Contoh: Agak Laen"/>
+            </VBox>
+
+            <HBox spacing="10">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Genre" styleClass="text-secondary"/>
+                    <ComboBox fx:id="cbGenre" maxWidth="Infinity"/>
+                </VBox>
+                <VBox spacing="4" prefWidth="105">
+                    <Label text="Rating Usia" styleClass="text-secondary"/>
+                    <ComboBox fx:id="cbRating" maxWidth="Infinity"/>
+                </VBox>
+            </HBox>
+
+            <HBox spacing="10">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Durasi (menit)" styleClass="text-secondary"/>
+                    <TextField fx:id="tfDuration" promptText="120"/>
+                </VBox>
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Harga Tiket (Rp)" styleClass="text-secondary"/>
+                    <TextField fx:id="tfPrice" promptText="45000"/>
+                </VBox>
+            </HBox>
+
+            <VBox spacing="4">
+                <Label text="Status Tayang" styleClass="text-secondary"/>
+                <ComboBox fx:id="cbStatus" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="4">
+                <Label text="Sinopsis" styleClass="text-secondary"/>
+                <TextArea fx:id="taSinopsis" prefRowCount="4" wrapText="true" promptText="Ringkasan cerita film..."/>
+            </VBox>
+
+            <Button fx:id="btnSimpan" text="Tambah Film" styleClass="btn-primary" maxWidth="Infinity" onAction="#handleSimpan"/>
+            <HBox spacing="8">
+                <Button text="Form Baru" styleClass="btn-secondary" maxWidth="Infinity" HBox.hgrow="ALWAYS" onAction="#handleBaru"/>
+                <Button fx:id="btnHapus" text="Hapus Film" styleClass="btn-danger" maxWidth="Infinity" HBox.hgrow="ALWAYS" onAction="#handleHapus"/>
+            </HBox>
         </VBox>
     </ScrollPane>
 </HBox>

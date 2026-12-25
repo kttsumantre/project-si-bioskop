@@ -1,24 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.shape.*?>
 
-<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.bioskop.bioskop_app.controller.AdminController" styleClass="app">
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.bioskop.bioskop_app.controller.AdminController" styleClass="app">
     <left>
-        <VBox styleClass="sidebar" spacing="6" minWidth="220" prefWidth="220">
-            <Label text="XXI Pro Admin" styleClass="logo-text"/>
-            <Label fx:id="lblUser" styleClass="muted"/>
-            <Region minHeight="18"/>
-            <Button fx:id="navRingkasan" text="Ringkasan" styleClass="nav" maxWidth="Infinity" onAction="#showRingkasan"/>
+        <VBox styleClass="sidebar" spacing="6" minWidth="246" prefWidth="246">
+            <HBox fx:id="brandBox" alignment="CENTER_LEFT" spacing="12" style="-fx-padding: 0 4 14 4;"/>
+            <Separator/>
+
+            <Label text="UTAMA" styleClass="sidebar-section"/>
+            <Button fx:id="navRingkasan" text="Dashboard" styleClass="nav" maxWidth="Infinity" onAction="#showRingkasan"/>
+
+            <Label text="OPERASIONAL" styleClass="sidebar-section"/>
             <Button fx:id="navFilm" text="Manajemen Film" styleClass="nav" maxWidth="Infinity" onAction="#showFilm"/>
             <Button fx:id="navJadwal" text="Jadwal Tayang" styleClass="nav" maxWidth="Infinity" onAction="#showJadwal"/>
-            <Button fx:id="navTransaksi" text="Data Transaksi" styleClass="nav" maxWidth="Infinity" onAction="#showTransaksi"/>
+
+            <Button fx:id="navTransaksi" styleClass="nav" maxWidth="Infinity" onAction="#showTransaksi">
+                <graphic>
+                    <HBox alignment="CENTER_LEFT" spacing="8" maxWidth="Infinity">
+                        <Label text="Data Transaksi" styleClass="nav-item-text"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="lblPendingBadge" styleClass="nav-badge" visible="false" managed="false"/>
+                    </HBox>
+                </graphic>
+            </Button>
+
             <Region VBox.vgrow="ALWAYS"/>
-            <Button text="Logout" styleClass="nav" maxWidth="Infinity" onAction="#handleLogout"/>
+            <Separator/>
+
+            <VBox styleClass="card-subtle" spacing="10">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <StackPane fx:id="avatarHolder"/>
+                    <VBox spacing="1" HBox.hgrow="ALWAYS">
+                        <Label fx:id="lblUser" styleClass="card-title" style="-fx-font-size: 13px;"/>
+                        <Label text="Administrator" styleClass="caption"/>
+                    </VBox>
+                </HBox>
+                <Button text="Keluar" styleClass="btn-secondary, btn-sm" maxWidth="Infinity" onAction="#handleLogout"/>
+            </VBox>
         </VBox>
     </left>
-    <center><StackPane fx:id="content"/></center>
+    <center>
+        <StackPane fx:id="content"/>
+    </center>
 </BorderPane>

@@ -1,17 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.shape.*?>
 
-<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.bioskop.bioskop_app.controller.TransaksiController" styleClass="page" spacing="14">
-    <Label text="Data transaksi" styleClass="page-title"/>
-    <HBox spacing="10">
-        <TextField fx:id="tfSearch" promptText="Cari kode, pelanggan, film, metode, atau status" HBox.hgrow="ALWAYS"/>
-        <Button fx:id="btnLunas" text="Tandai Lunas" styleClass="btn-primary" onAction="#handleLunas"/>
-        <Button fx:id="btnBatal" text="Batalkan Pesanan" styleClass="btn-danger" onAction="#handleBatal"/>
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.bioskop.bioskop_app.controller.TransaksiController" styleClass="page-compact" spacing="16">
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="Data Transaksi" styleClass="page-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Muat Ulang" styleClass="btn-outline-gold, btn-sm" onAction="#handleRefresh"/>
     </HBox>
+
+    <HBox spacing="12">
+        <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS" spacing="2">
+            <Label text="Total Transaksi" styleClass="caption"/>
+            <Label fx:id="lblTotal" text="0" styleClass="section-title"/>
+        </VBox>
+        <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS" spacing="2">
+            <Label text="Menunggu Kasir" styleClass="caption"/>
+            <Label fx:id="lblMenunggu" text="0" styleClass="section-title" style="-fx-text-fill: #FACC15;"/>
+        </VBox>
+        <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS" spacing="2">
+            <Label text="Lunas" styleClass="caption"/>
+            <Label fx:id="lblLunas" text="0" styleClass="section-title" style="-fx-text-fill: #34D399;"/>
+        </VBox>
+        <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS" spacing="2">
+            <Label text="Dibatalkan" styleClass="caption"/>
+            <Label fx:id="lblBatal" text="0" styleClass="section-title" style="-fx-text-fill: #F87171;"/>
+        </VBox>
+        <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS" spacing="2">
+            <Label text="Omzet Lunas" styleClass="caption"/>
+            <Label fx:id="lblOmzet" text="Rp 0" styleClass="section-title" style="-fx-text-fill: #E2C275;"/>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <HBox fx:id="statusChips" spacing="8" alignment="CENTER_LEFT"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="tfSearch" promptText="Cari kode booking, pelanggan, film, atau metode..." prefWidth="330"/>
+    </HBox>
+
     <TableView fx:id="table" VBox.vgrow="ALWAYS"/>
+
+    <HBox styleClass="card-elevated" spacing="16" alignment="CENTER_LEFT">
+        <Label fx:id="lblSelectedDetail" text="Pilih baris transaksi berstatus MENUNGGU untuk verifikasi pembayaran kasir atau pembatalan."
+               styleClass="text-secondary" wrapText="true" HBox.hgrow="ALWAYS"/>
+        <Button fx:id="btnLunas" text="Konfirmasi Lunas" styleClass="btn-emerald" onAction="#handleLunas"/>
+        <Button fx:id="btnBatal" text="Batalkan &amp; Lepas Kursi" styleClass="btn-danger" onAction="#handleBatal"/>
+    </HBox>
 </VBox>

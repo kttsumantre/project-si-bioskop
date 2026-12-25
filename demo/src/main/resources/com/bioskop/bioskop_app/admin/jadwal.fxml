@@ -1,27 +1,61 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.shape.*?>
 
-<HBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.bioskop.bioskop_app.controller.JadwalController" styleClass="page" spacing="18">
-    <VBox spacing="12" HBox.hgrow="ALWAYS" minWidth="0">
-        <Label text="Jadwal tayang" styleClass="page-title"/>
-        <TextField fx:id="tfSearch" promptText="Cari film, studio, atau tanggal"/>
+<HBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.bioskop.bioskop_app.controller.JadwalController" styleClass="page-compact" spacing="20">
+
+    <VBox spacing="14" HBox.hgrow="ALWAYS" minWidth="0">
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label text="Jadwal Tayang" styleClass="page-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblCountSummary" styleClass="badge, badge-muted"/>
+        </HBox>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <TextField fx:id="tfSearch" promptText="Cari film, studio, atau tanggal..." HBox.hgrow="ALWAYS"/>
+            <ComboBox fx:id="cbFilterStudio" prefWidth="175"/>
+            <CheckBox fx:id="chkMendatang" text="Hanya Mendatang" selected="true" styleClass="text-secondary"/>
+        </HBox>
+
         <TableView fx:id="table" VBox.vgrow="ALWAYS"/>
     </VBox>
-    <ScrollPane fitToWidth="true" minWidth="300" prefWidth="320">
-        <VBox styleClass="card" spacing="8">
-            <Label fx:id="lblForm" styleClass="section-title"/>
-            <Label text="Film (yang sedang tayang)" styleClass="muted"/><ComboBox fx:id="cbFilm" maxWidth="Infinity"/>
-            <Label text="Studio" styleClass="muted"/><ComboBox fx:id="cbStudio" maxWidth="Infinity"/>
-            <Label text="Tanggal" styleClass="muted"/><DatePicker fx:id="dpTanggal" editable="false" maxWidth="Infinity"/>
-            <Label text="Jam (HH:mm)" styleClass="muted"/><TextField fx:id="tfJam" promptText="19:30"/>
-            <Button fx:id="btnSimpan" styleClass="btn-primary" maxWidth="Infinity" onAction="#handleSimpan"/>
-            <Button text="Kosongkan Form" styleClass="btn-secondary" maxWidth="Infinity" onAction="#handleBaru"/>
-            <Button fx:id="btnHapus" text="Hapus Jadwal" styleClass="btn-danger" maxWidth="Infinity" onAction="#handleHapus"/>
+
+    <ScrollPane fitToWidth="true" minWidth="340" prefWidth="360">
+        <VBox styleClass="card-elevated" spacing="12">
+            <Label fx:id="lblForm" text="Jadwal Tayang Baru" styleClass="section-title"/>
+            <Separator/>
+
+            <VBox spacing="4">
+                <Label text="Film (Sedang Tayang)" styleClass="text-secondary"/>
+                <ComboBox fx:id="cbFilm" maxWidth="Infinity" promptText="Pilih film"/>
+            </VBox>
+
+            <VBox spacing="4">
+                <Label text="Studio" styleClass="text-secondary"/>
+                <ComboBox fx:id="cbStudio" maxWidth="Infinity" promptText="Pilih studio"/>
+            </VBox>
+
+            <VBox spacing="4">
+                <Label text="Tanggal Tayang" styleClass="text-secondary"/>
+                <DatePicker fx:id="dpTanggal" editable="false" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="6">
+                <Label text="Jam Tayang (HH:mm)" styleClass="text-secondary"/>
+                <TextField fx:id="tfJam" promptText="19:30"/>
+                <FlowPane fx:id="jamPresets" hgap="6" vgap="6"/>
+            </VBox>
+
+            <Label text="Sistem otomatis menolak jadwal yang bentrok di studio sama (termasuk jeda 15 menit)."
+                   styleClass="caption" wrapText="true"/>
+
+            <Button fx:id="btnSimpan" text="Tambah Jadwal" styleClass="btn-primary" maxWidth="Infinity" onAction="#handleSimpan"/>
+            <HBox spacing="8">
+                <Button text="Form Baru" styleClass="btn-secondary" maxWidth="Infinity" HBox.hgrow="ALWAYS" onAction="#handleBaru"/>
+                <Button fx:id="btnHapus" text="Hapus Jadwal" styleClass="btn-danger" maxWidth="Infinity" HBox.hgrow="ALWAYS" onAction="#handleHapus"/>
+            </HBox>
         </VBox>
     </ScrollPane>
 </HBox>

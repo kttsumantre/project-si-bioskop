@@ -1,33 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.shape.*?>
 
-<ScrollPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.bioskop.bioskop_app.controller.KursiController" fitToWidth="true">
-    <VBox styleClass="page" spacing="18">
+<ScrollPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.bioskop.bioskop_app.controller.KursiController" fitToWidth="true">
+    <VBox styleClass="page" spacing="20">
         <VBox fx:id="header" spacing="12">
-            <Button text="Kembali ke katalog" styleClass="btn-ghost" onAction="#handleKembali"/>
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Button text="← Ubah Jadwal" styleClass="btn-ghost" onAction="#handleKembali"/>
+            </HBox>
         </VBox>
-        <HBox fx:id="filmInfo" styleClass="card" spacing="18"/>
-        <FlowPane fx:id="dateChips" hgap="8" vgap="8"/>
-        <FlowPane fx:id="timeChips" hgap="8" vgap="8"/>
-        <HBox spacing="18">
-            <VBox styleClass="card" spacing="18" alignment="CENTER" HBox.hgrow="ALWAYS" minWidth="450">
-                <QuadCurve startX="0" startY="24" controlX="180" controlY="-10" endX="360" endY="24" styleClass="screen"/>
-                <Label text="Layar" styleClass="muted"/>
-                <GridPane fx:id="seatGrid" hgap="8" vgap="8" alignment="CENTER"/>
-                <HBox spacing="20" alignment="CENTER">
-                    <Label text="Tersedia" styleClass="legend"><graphic><Rectangle width="14" height="14" styleClass="key-free"/></graphic></Label>
-                    <Label text="Dipilih" styleClass="legend"><graphic><Rectangle width="14" height="14" styleClass="key-selected"/></graphic></Label>
-                    <Label text="Terpesan" styleClass="legend"><graphic><Rectangle width="14" height="14" styleClass="key-booked"/></graphic></Label>
+
+        <HBox spacing="24" alignment="TOP_LEFT">
+            <VBox styleClass="card-elevated" spacing="18" alignment="CENTER" HBox.hgrow="ALWAYS" minWidth="500">
+                <HBox alignment="CENTER_LEFT" spacing="10" maxWidth="Infinity">
+                    <Label fx:id="lblStudioHeader" styleClass="section-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="lblOccupancy" styleClass="badge, badge-muted"/>
+                    <Label fx:id="lblSelectedCount" styleClass="badge, badge-gold"/>
+                </HBox>
+
+                <Separator/>
+
+                <VBox alignment="CENTER" spacing="6">
+                    <QuadCurve startX="0" startY="26" controlX="210" controlY="-14" endX="420" endY="26" styleClass="screen"/>
+                    <Label text="LAYAR BIOSKOP" styleClass="caption"/>
+                </VBox>
+
+                <GridPane fx:id="seatGrid" hgap="9" vgap="10" alignment="CENTER"/>
+
+                <Separator/>
+
+                <HBox spacing="26" alignment="CENTER">
+                    <Label text="Tersedia" styleClass="legend">
+                        <graphic><Rectangle width="16" height="16" styleClass="key-free"/></graphic>
+                    </Label>
+                    <Label text="Pilihan Anda" styleClass="legend">
+                        <graphic><Rectangle width="16" height="16" styleClass="key-selected"/></graphic>
+                    </Label>
+                    <Label text="Terpesan" styleClass="legend">
+                        <graphic><Rectangle width="16" height="16" styleClass="key-booked"/></graphic>
+                    </Label>
                 </HBox>
             </VBox>
-            <VBox spacing="12" minWidth="250" prefWidth="320">
+
+            <VBox spacing="12" minWidth="320" prefWidth="360">
                 <VBox fx:id="summary" styleClass="card" spacing="12"/>
-                <Button fx:id="btnLanjut" text="Lanjut ke Pembayaran" styleClass="btn-primary" maxWidth="Infinity" onAction="#handleLanjut"/>
+                <Button fx:id="btnLanjut" text="Lanjut ke Pembayaran →" styleClass="btn-primary" maxWidth="Infinity" onAction="#handleLanjut"/>
+                <Button text="Reset Pilihan Kursi" styleClass="btn-secondary" maxWidth="Infinity" onAction="#handleResetKursi"/>
             </VBox>
         </HBox>
     </VBox>

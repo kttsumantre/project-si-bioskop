@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.bioskop.bioskop_app.controller.DetailFilmController" fitToWidth="true">
+    <VBox styleClass="page" spacing="22">
+        <VBox fx:id="header" spacing="12">
+            <HBox alignment="CENTER_LEFT">
+                <Button text="← Kembali ke Daftar Film" styleClass="btn-ghost" onAction="#handleKembali"/>
+            </HBox>
+        </VBox>
+
+        <HBox fx:id="filmDetailCard" styleClass="card-elevated" spacing="26" alignment="CENTER_LEFT"/>
+
+        <VBox spacing="16">
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Label text="Jadwal Tayang" styleClass="section-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblSelectedDate" styleClass="muted"/>
+            </HBox>
+
+            <FlowPane fx:id="dateStrip" hgap="10" vgap="10"/>
+            <VBox fx:id="studioGroupsBox" spacing="14"/>
+        </VBox>
+
+        <HBox styleClass="card" alignment="CENTER_LEFT" spacing="18">
+            <VBox spacing="2" HBox.hgrow="ALWAYS">
+                <Label text="Jadwal Terpilih" styleClass="caption"/>
+                <Label fx:id="lblSelectedSchedule" text="Pilih jam tayang di atas untuk melanjutkan." styleClass="card-title"/>
+            </VBox>
+            <Button fx:id="btnPilihKursi" text="Pilih Kursi →" styleClass="btn-primary" onAction="#handleLanjutKursi"/>
+        </HBox>
+    </VBox>
+</ScrollPane>
