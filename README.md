@@ -111,3 +111,10 @@ bioskop-app-pro/
 - **Jadwal Tayang Contoh**: Data jadwal pada `bioskop_db.sql` berlaku selama **7 hari sejak tanggal impor**. Setelah melewati rentang tersebut, admin dapat menambahkan jadwal baru melalui menu **Jadwal Tayang**.
 - **Poster Kustom**: Poster bawaan untuk seluruh film awal sudah tersedia di `images/posters/`. Jika admin menambahkan film baru dan memilih gambar lewat tombol **Pilih Poster...**, gambar disimpan otomatis di `~/.bioskop-xxi/posters/` dan langsung tampil di seluruh halaman tanpa mengubah skema database.
 - **Keamanan Password**: Seluruh password akun disimpan dalam bentuk hash **PBKDF2WithHmacSHA256** dengan salt acak (tidak pernah disimpan dalam teks biasa).
+
+## Tampilan
+<img width="1920" height="1080" alt="Screenshot 2026-12-25 194853" src="https://github.com/user-attachments/assets/8e1fcf5c-c714-4931-9215-db390bc6036b" />
+<img width="1920" height="1080" alt="Screenshot 2026-12-25 194908" src="https://github.com/user-attachments/assets/2967c3d5-2fdc-4b2e-a815-6e9d409351a9" />
+<img width="1920" height="1080" alt="Screenshot 2026-12-25 194928" src="https://github.com/user-attachments/assets/a1839122-5116-4531-a0ca-f8ea5bf03584" />
+<img width="1920" height="1080" alt="Screenshot 2026-12-25 194947" src="https://github.com/user-attachments/assets/4757daad-8b3c-4d91-856e-af2690e1b5c9" />
+<img width="1920" height="1080" alt="Screenshot 2026-12-25 194839" src="https://github.com/user-attachments/assets/0ee41f51-4bbc-4e2f-b6dd-3f036c3caef6" />
